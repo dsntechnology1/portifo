@@ -1,20 +1,21 @@
 :root {
-  --bg: #f7f9fc;
-  --bg-soft: #ffffff;
+  --bg: #ffffff;
+  --bg-soft: #f7f7f7;
   --card: #ffffff;
-  --border: #e4e7ec;
-  --text: #101828;
-  --muted: #667085;
+  --border: #e9e9e9;
+  --text: #111111;
+  --muted: #767676;
   --accent: #337418;
   --accent-dark: #255811;
   --accent-2: #5dd62c;
   --mint: #eefce8;
   --mint-soft: #f5fdf2;
   --mint-line: #c3f2ad;
+  --chip: #f1f1f1;
   --gradient: linear-gradient(135deg, #337418, #5dd62c);
-  --shadow: 0 10px 30px rgba(16, 24, 40, 0.08);
-  --radius: 16px;
-  --font: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.12);
+  --radius: 20px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 * {
@@ -47,7 +48,7 @@ img {
 }
 
 .container {
-  width: min(1100px, 90%);
+  width: min(1100px, 92%);
   margin: 0 auto;
 }
 
@@ -87,9 +88,9 @@ section {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 26px;
+  padding: 13px 26px;
   border-radius: 999px;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.95rem;
   cursor: pointer;
   border: none;
@@ -111,14 +112,12 @@ section {
 }
 
 .btn-outline {
-  border: 1.5px solid var(--border);
+  background: var(--chip);
   color: var(--text);
-  background: transparent;
 }
 
 .btn-outline:hover {
-  border-color: var(--accent);
-  box-shadow: 0 8px 24px rgba(51, 116, 24, 0.12);
+  background: #e2e2e2;
 }
 
 .reveal {

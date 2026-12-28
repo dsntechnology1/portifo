@@ -1,4 +1,27 @@
 import { useEffect, useState } from "react";
+import {
+  ArrowUpRight,
+  Atom,
+  BarChart3,
+  Bus,
+  CheckCircle2,
+  GraduationCap,
+  Hand,
+  Lightbulb,
+  Mail,
+  MapPin,
+  PenLine,
+  Phone,
+  Pill,
+  Rocket,
+  Search,
+  SearchX,
+  Send,
+  ShoppingCart,
+  Smartphone,
+  Target,
+} from "lucide-react";
+import { GithubIcon, InstagramIcon, LinkedinIcon, WhatsappIcon } from "./BrandIcons.jsx";
 import "./App.css";
 
 const navLinks = [
@@ -8,6 +31,8 @@ const navLinks = [
   { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ];
+
+const categories = ["Wote", "Web", "Mobile", "Backend"];
 
 const skills = [
   { name: "HTML & CSS", level: 95 },
@@ -25,37 +50,55 @@ const projects = [
     title: "Duka Online",
     desc: "E-commerce platform yenye malipo ya M-Pesa, cart na admin dashboard.",
     tags: ["React", "Node.js", "M-Pesa API"],
-    emoji: "🛒",
+    icon: ShoppingCart,
+    cover: "emerald",
+    ratio: "4 / 3",
+    cat: "Web",
   },
   {
     title: "Safiri App",
     desc: "App ya mobile ya kuweka nafasi za mabasi na kufuatilia safari moja kwa moja.",
     tags: ["React Native", "Firebase", "Maps API"],
-    emoji: "🚌",
+    icon: Bus,
+    cover: "teal",
+    ratio: "3 / 4",
+    cat: "Mobile",
   },
   {
     title: "ShuleSoft",
     desc: "Mfumo wa kusimamia shule: wanafunzi, matokeo, ada na mawasiliano ya wazazi.",
     tags: ["Laravel", "MySQL", "Vue"],
-    emoji: "🎓",
+    icon: GraduationCap,
+    cover: "dark",
+    ratio: "4 / 3",
+    cat: "Backend",
   },
   {
     title: "Afya Check",
     desc: "App ya afya ya kukumbusha dawa, kufuatilia mazoezi na kuungana na daktari.",
     tags: ["Flutter", "REST API", "SQLite"],
-    emoji: "💊",
+    icon: Pill,
+    cover: "rose",
+    ratio: "3 / 4",
+    cat: "Mobile",
   },
   {
     title: "DSN Blog",
     desc: "Blog ya kisasa yenye CMS, usajili wa wanachama na sehemu ya maoni.",
     tags: ["Next.js", "MongoDB", "Auth"],
-    emoji: "✍️",
+    icon: PenLine,
+    cover: "sand",
+    ratio: "4 / 3",
+    cat: "Web",
   },
   {
     title: "LipaLite",
     desc: "Dashboard ya biashara ndogo za kuona mauzo, malipo na taarifa za kila siku.",
     tags: ["React", "Chart.js", "Express"],
-    emoji: "📊",
+    icon: BarChart3,
+    cover: "lime",
+    ratio: "1 / 1",
+    cat: "Web",
   },
 ];
 
@@ -74,7 +117,7 @@ function useReveal() {
   }, []);
 }
 
-function Navbar() {
+function Navbar({ query, onSearch }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -90,6 +133,15 @@ function Navbar() {
         <a href="#home" className="logo">
           DSN<span>TECH</span>
         </a>
+        <label className="nav-search">
+          <Search size={18} />
+          <input
+            type="text"
+            placeholder="Tafuta miradi..."
+            value={query}
+            onChange={(e) => onSearch(e.target.value)}
+          />
+        </label>
         <nav className={open ? "nav-links open" : "nav-links"}>
           {navLinks.map((l) => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
@@ -119,7 +171,9 @@ function Hero() {
     <section className="hero" id="home">
       <div className="container hero-grid">
         <div className="hero-text">
-          <p className="hero-greeting">👋 Habari, mimi ni</p>
+          <p className="hero-greeting">
+            <Hand size={18} strokeWidth={2.4} /> Habari, mimi ni
+          </p>
           <h1 className="hero-name">
             Danieli <span className="gradient-text">(DSNTECH)</span>
           </h1>
@@ -157,9 +211,9 @@ function Hero() {
           <div className="avatar-ring">
             <div className="avatar">D</div>
           </div>
-          <div className="float-chip chip-1">⚛️ React</div>
-          <div className="float-chip chip-2">📱 Mobile Apps</div>
-          <div className="float-chip chip-3">🚀 Fast Delivery</div>
+          <div className="float-chip chip-1"><Atom size={16} /> React</div>
+          <div className="float-chip chip-2"><Smartphone size={16} /> Mobile Apps</div>
+          <div className="float-chip chip-3"><Rocket size={16} /> Fast Delivery</div>
         </div>
       </div>
     </section>
@@ -182,12 +236,12 @@ function About() {
             wateja wangu kuanzia hatua ya kwanza hadi mradi ukamilike.
           </p>
           <div className="about-cards">
-            <div className="about-card">
-              <h3>🎯 Dhamira Yangu</h3>
+            <div className="about-card reveal">
+              <h3><Target size={20} /> Dhamira Yangu</h3>
               <p>Kutoa solutions za teknolojia zinazowafikia watu wengi zaidi kwa gharama nafuu.</p>
             </div>
-            <div className="about-card">
-              <h3>💡 Thamani Yangu</h3>
+            <div className="about-card reveal">
+              <h3><Lightbulb size={20} /> Thamani Yangu</h3>
               <p>Ubora, uaminifu na mawasiliano ya wazi katika kila mradi.</p>
             </div>
           </div>
@@ -226,7 +280,20 @@ function Skills() {
   );
 }
 
-function Projects() {
+function Projects({ query }) {
+  const [activeCat, setActiveCat] = useState("Wote");
+
+  const filtered = projects.filter((p) => {
+    const matchesCat = activeCat === "Wote" || p.cat === activeCat;
+    const q = query.trim().toLowerCase();
+    const matchesQuery =
+      !q ||
+      p.title.toLowerCase().includes(q) ||
+      p.desc.toLowerCase().includes(q) ||
+      p.tags.some((t) => t.toLowerCase().includes(q));
+    return matchesCat && matchesQuery;
+  });
+
   return (
     <section id="projects">
       <div className="container">
@@ -237,20 +304,45 @@ function Projects() {
         <p className="section-sub">
           Mifano ya miradi ya web na mobile niliyotengeneza kwa wateja mbalimbali.
         </p>
-        <div className="projects-grid">
-          {projects.map((p) => (
-            <article className="project-card reveal" key={p.title}>
-              <div className="project-emoji">{p.emoji}</div>
-              <h3>{p.title}</h3>
-              <p>{p.desc}</p>
-              <div className="project-tags">
-                {p.tags.map((t) => (
-                  <span key={t}>{t}</span>
-                ))}
-              </div>
-            </article>
+        <div className="chip-row">
+          {categories.map((c) => (
+            <button
+              key={c}
+              className={activeCat === c ? "chip active" : "chip"}
+              onClick={() => setActiveCat(c)}
+            >
+              {c}
+            </button>
           ))}
         </div>
+        {filtered.length === 0 ? (
+          <div className="no-results">
+            <SearchX size={44} strokeWidth={1.5} />
+            <p>Hakuna mradi unaoendana na utafutaji wako.</p>
+          </div>
+        ) : (
+          <div className="masonry">
+            {filtered.map((p) => (
+              <article className="pin" key={`${p.title}-${activeCat}-${query}`}>
+                <div className={`pin-cover cover-${p.cover}`} style={{ aspectRatio: p.ratio }}>
+                  <p.icon size={56} strokeWidth={1.4} />
+                  <a href="#contact" className="pin-save" aria-label={`Tazama ${p.title}`}>
+                    <ArrowUpRight size={20} />
+                  </a>
+                </div>
+                <div className="pin-body">
+                  <h3>{p.title}</h3>
+                  <p>{p.desc}</p>
+                  <div className="project-tags">
+                    {p.tags.map((t) => (
+                      <span key={t}>{t}</span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
@@ -279,31 +371,31 @@ function Contact() {
         <div className="contact-grid">
           <div className="contact-info">
             <div className="contact-item">
-              <span className="contact-icon">📧</span>
+              <span className="contact-icon"><Mail size={22} /></span>
               <div>
                 <h4>Email</h4>
                 <p>dsntech@gmail.com</p>
               </div>
             </div>
             <div className="contact-item">
-              <span className="contact-icon">📞</span>
+              <span className="contact-icon"><Phone size={22} /></span>
               <div>
                 <h4>Simu / WhatsApp</h4>
                 <p>+255 700 000 000</p>
               </div>
             </div>
             <div className="contact-item">
-              <span className="contact-icon">📍</span>
+              <span className="contact-icon"><MapPin size={22} /></span>
               <div>
                 <h4>Mahali</h4>
                 <p>Dar es Salaam, Tanzania</p>
               </div>
             </div>
             <div className="contact-socials">
-              <a href="#" aria-label="GitHub">🐙</a>
-              <a href="#" aria-label="LinkedIn">💼</a>
-              <a href="#" aria-label="Instagram">📸</a>
-              <a href="#" aria-label="WhatsApp">💬</a>
+              <a href="#" aria-label="GitHub"><GithubIcon size={22} /></a>
+              <a href="#" aria-label="LinkedIn"><LinkedinIcon size={22} /></a>
+              <a href="#" aria-label="Instagram"><InstagramIcon size={22} /></a>
+              <a href="#" aria-label="WhatsApp"><WhatsappIcon size={22} /></a>
             </div>
           </div>
           <form className="contact-form" onSubmit={handleSubmit}>
@@ -314,15 +406,21 @@ function Contact() {
             <input type="text" placeholder="Kichwa cha habari" required />
             <textarea rows="5" placeholder="Ujumbe wako..." required />
             <button type="submit" className="btn btn-primary">
-              Tuma Ujumbe ✈️
+              Tuma Ujumbe <Send size={18} />
             </button>
-            {sent && <p className="form-success">✅ Asante! Ujumbe wako umetumwa.</p>}
+            {sent && (
+              <p className="form-success">
+                <CheckCircle2 size={18} /> Asante! Ujumbe wako umetumwa.
+              </p>
+            )}
           </form>
         </div>
       </div>
     </section>
   );
 }
+
+const currentYear = new Date().getFullYear();
 
 function Footer() {
   return (
@@ -331,7 +429,7 @@ function Footer() {
         <a href="#home" className="logo">
           DSN<span>TECH</span>
         </a>
-        <p>© {new Date().getFullYear()} DSNTECH — Danieli. Haki zote zimehifadhiwa.</p>
+        <p>© {currentYear} DSNTECH — Danieli. Haki zote zimehifadhiwa.</p>
         <a href="#home" className="back-top">↑</a>
       </div>
     </footer>
@@ -340,14 +438,16 @@ function Footer() {
 
 export default function App() {
   useReveal();
+  const [query, setQuery] = useState("");
+
   return (
     <>
-      <Navbar />
+      <Navbar query={query} onSearch={setQuery} />
       <main>
         <Hero />
         <About />
         <Skills />
-        <Projects />
+        <Projects query={query} />
         <Contact />
       </main>
       <Footer />
